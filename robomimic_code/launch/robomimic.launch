@@ -1,0 +1,31 @@
+<launch>
+
+
+    <arg name="robot_ip" default="192.168.51.162" />  <!-- GP180 Gripper Airbus -->
+    <arg name="moveit_mode" default="" />
+
+
+    <include
+        file="$(find motoman_gp7_moveit_config)/launch/moveit_planning_execution.launch">
+        <arg name="sim" default="false" />
+        <arg name="robot_ip" default="$(arg robot_ip)" />
+        <arg name="controller" default="yrc1000" />
+        <arg name="robot" default="gp7" />
+    </include>
+
+    <group ns="gp7">
+        <node name="file_reader" pkg="skills" type="pr_file_reader.py" output="log" respawn="true" />
+        <node name="control_outputs" pkg="motoman_variables" type="control_outputs" output="log" respawn="true" />
+        <node name="GenerateTrajectory" pkg="skills" type="pr_generate_trajectory" output="log" respawn="true" />
+        <node name="ExecuteTrajectory" pkg="skills" type="pr_execute_trajectory" output="log" respawn="true" />
+        <node name="MoveTo" pkg="skills" type="sk_move_to.py" output="log" respawn="true" />
+        <node name="rutina_robomimic" pkg="robomimic_code" type="rutina_robomimic.py" output="screen" respawn="true" />
+    </group>
+
+    <group if="$(eval moveit_mode=='')">
+        <include file="$(find robomimic_code)/launch/frames_robomimic.launch" />
+        <include file="$(find robomimic_code)/launch/moveit_robomimic.launch" />
+    </group>
+
+
+</launch>

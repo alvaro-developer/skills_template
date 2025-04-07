@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="2">
+    <name>robomimic_demo</name>
+    <version>0.0.1</version>
+    <description>Metapaquete para proyecto robomimic</description>
+    <maintainer email="alvaro.gonzales@aitiip.com">Alvaro Gonzales</maintainer>
+    <license>MIT</license>
+
+    <buildtool_depend>catkin</buildtool_depend>
+
+    <exec_depend>skills</exec_depend>
+    <exec_depend>rviz_panels</exec_depend>
+    <exec_depend>aruco_ros_aitiip</exec_depend>
+    <exec_depend>pylon-ros-camera</exec_depend>
+    <exec_depend>robot_config</exec_depend>
+
+    <export>
+        <metapackage />
+    </export>
+</package>
