@@ -1,0 +1,15 @@
+[submodule "external/skills"]
+	path = external/skills
+	url = https://github.com/AITIIP/skills.git
+[submodule "external/rviz_panels"]
+	path = external/rviz_panels
+	url = https://github.com/AITIIP/rviz_panels.git
+[submodule "external/aruco_ros_aitiip"]
+	path = external/aruco_ros_aitiip
+	url = https://github.com/AITIIP/aruco_ros_aitiip.git
+[submodule "external/pylon-ros-camera"]
+	path = external/pylon-ros-camera
+	url = https://github.com/AITIIP/pylon-ros-camera.git
+[submodule "external/robot_config"]
+	path = external/robot_config
+	url = https://github.com/AITIIP/robot_config.git
