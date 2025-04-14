@@ -64,10 +64,9 @@ catkin build
 # 🚀 Configuración de Servicios en Jetsons
 
 Las celdas se dividen en roles:
-- **CORE** (Control del robot)
-- **UI** (UI del robot)
-- **CAMERA** (Captura de imagen)
-- **TRACKING** (Seguimiento con cámaras tracking)
+- **CORE** (Control del core del sistema debe ser levantado previamente)
+- **UI** (UI del sistema)
+- **CAMERA** (Captura de imagen y traqueo de bifrustrum)
 
 ## 📜 Jetson CORE
 
@@ -116,9 +115,10 @@ NC="\033[0m" # Sin color
 echo -e "${GREEN}[INFO] Cargando configuraciones de ROS...${NC}"
 source /opt/ros/noetic/setup.bash
 source /home/dummytool/ws_acroba/devel/setup.bash
-# export ROS_MASTER_URI=http://192.168.51.X:11311
-# export ROS_IP=192.168.51.X
-# export ROS_HOSTNAME=192.168.51.X
+# (cambiar la variable "X" por la IP)
+export ROS_MASTER_URI=http://192.168.51.X:11311
+export ROS_IP=192.168.51.X
+export ROS_HOSTNAME=192.168.51.X
 
 echo -e "${BLUE}[INFO] Lanzando core...${NC}"
 roscore
@@ -141,110 +141,6 @@ sudo systemctl start robomimic_core.service
 ```sh
 systemctl status robomimic_core.service
 journalctl -u robomimic_core.service --follow
-```
-
----
-
-## 🤖 Jetson ROBOT
-
-### 1. Crear servicio systemd
-
-```sh
-sudo nano /usr/local/bin/robomimic_startup.sh
-```
-
-Contenido del script:
-
-```sh
-#!/bin/bash
-
-# Colores
-RED="\033[0;31m"
-GREEN="\033[0;32m"
-YELLOW="\033[0;33m"
-BLUE="\033[0;34m"
-NC="\033[0m" # Sin color
-
-echo -e "${GREEN}[INFO] Cargando configuraciones de ROS...${NC}"
-source /opt/ros/noetic/setup.bash
-source /home/dummytool/ws_acroba/devel/setup.bash
-#export ROS_MASTER_URI=http://192.168.51.X:11311
-#export ROS_IP=192.168.51.X
-#export ROS_HOSTNAME=192.168.51.X
-
-echo -e "${YELLOW}[INFO] Iniciando roscore en segundo plano...${NC}"
-roscore &
-# Espera unos segundos para que roscore arranque correctamente
-sleep 10
-
-echo -e "${BLUE}[INFO] Lanzando robomimic.launch...${NC}"
-roslaunch robomimic_code robomimic.launch
-
-echo -e "${RED}[INFO] Script de inicio finalizado.${NC}"
-```
-
-Puedes añadir esperas automaticas como:
-
-- Espera por roscore:
-
-```sh
-echo -e "${YELLOW}[INFO] Esperando a que roscore esté listo en ${ROS_MASTER_URI}...${NC}"
-while true; do
-  # Intenta obtener la lista de topics. Si roscore no está listo, fallará.
-  if rostopic list > /dev/null 2>&1; then
-    echo -e "${GREEN}[INFO] roscore está listo. Continuando con el lanzamiento de robomimic.launch...${NC}"
-    break
-  else
-    echo -e "${YELLOW}[INFO] roscore no está listo. Reintentando en 5 segundos...${NC}"
-    sleep 5
-  fi
-done
-```
-
-- Espera por GP7:
-
-```sh
-echo -e "${YELLOW}[INFO] Esperando a que los nodos /gp7/ estén activos...${NC}"
-while true; do
-  # Obtiene la lista de nodos y filtra los que empiezan por /gp7/
-  gp7_nodes=$(rosnode list | grep "^/gp7/")
-  # Comprueba si la variable gp7_nodes no está vacía (es decir, se encontraron nodos /gp7/)
-  if [ -n "$gp7_nodes" ]; then
-    echo -e "${GREEN}[INFO] Se encontraron nodos /gp7/. Continuando con el lanzamiento de rviz...${NC}"
-    break
-  else
-    echo -e "${YELLOW}[INFO] No se encontraron nodos /gp7/. Reintentando en 5 segundos...${NC}"
-    sleep 5
-  fi
-done
-```
-
-Hacerlo ejecutable:
-
-```sh
-sudo chmod +x /usr/local/bin/robomimic_startup.sh
-```
-
-### **3. Habilitar y Ejecutar el Servicio**
-
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable robomimic.service
-sudo systemctl start robomimic.service
-systemctl status robomimic.service
-```
-
-### **4. Verificar el Estado del Servicio**
-
-```sh
-systemctl status robomimic.service
-journalctl -u robomimic.service --follow
-```
-
-### **5. Reiniciar y Verificar**
-
-```sh
-sudo reboot
 ```
 
 ---
@@ -296,9 +192,10 @@ NC="\033[0m" # Sin color
 echo -e "${GREEN}[INFO] Cargando configuraciones de ROS...${NC}"
 source /opt/ros/noetic/setup.bash
 source /home/dummytool/ws_acroba/devel/setup.bash
-# export ROS_MASTER_URI=http://192.168.51.X:11311
-# export ROS_IP=192.168.51.X
-# export ROS_HOSTNAME=192.168.51.X
+# (cambiar la variable "X" por la IP)
+export ROS_MASTER_URI=http://192.168.51.X:11311
+export ROS_IP=192.168.51.X
+export ROS_HOSTNAME=192.168.51.X
 
 echo -e "${YELLOW}[INFO] Esperando a que roscore esté listo en ${ROS_MASTER_URI}...${NC}"
 while true; do
@@ -343,7 +240,7 @@ journalctl -u robomimic_ui.service --follow
 
 ## 📸 Jetson CAMERA
 
-### 1. Crear servicio
+### 1. Crear servicio de camara
 
 ```bash
 sudo nano /etc/systemd/system/robomimic_camera.service
@@ -355,7 +252,7 @@ Contenido igual al de CORE, pero con:
 ExecStart=/usr/local/bin/robomimic_camera_startup.sh
 ```
 
-### 2. Script de inicio
+### 2. Script de inicio de camara
 
 ```bash
 sudo nano /usr/local/bin/robomimic_camera_startup.sh
@@ -376,9 +273,10 @@ NC="\033[0m" # Sin color
 echo -e "${GREEN}[INFO] Cargando configuraciones de ROS...${NC}"
 source /opt/ros/noetic/setup.bash
 source /home/dummytool/ws_acroba/devel/setup.bash
-# export ROS_MASTER_URI=http://192.168.51.X:11311
-# export ROS_IP=192.168.51.X
-# export ROS_HOSTNAME=192.168.51.X
+# (cambiar la variable "X" por la IP)
+export ROS_MASTER_URI=http://192.168.51.X:11311
+export ROS_IP=192.168.51.X
+export ROS_HOSTNAME=192.168.51.X
 
 echo -e "${YELLOW}[INFO] Esperando a que roscore esté listo en ${ROS_MASTER_URI}...${NC}"
 while true; do
@@ -397,7 +295,9 @@ cd ~/ws_acroba
 rosclean purge -y
 
 echo -e "${BLUE}[INFO] Lanzando robomimic camera...${NC}"
-# roslaunch pylon_camera cameras_sync_X.launch
+# (cambiar la variable "X" por la IP)
+roslaunch pylon_camera cameras_sync_X.launch
+
 ```
 
 Hazlo ejecutable:
@@ -405,18 +305,14 @@ Hazlo ejecutable:
 sudo chmod +x /usr/local/bin/robomimic_camera_startup.sh
 ```
 
-### 3. Activar servicio
+### 3. Activar servicio de camara
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable robomimic_camera.service
 sudo systemctl start robomimic_camera.service
 ```
 
----
-
-## 🔍 Jetson TRACKING
-
-### 1. Crear servicio
+### 1. Crear servicio de tracking
 ```bash
 sudo nano /etc/systemd/system/robomimic_tracking.service
 ```
@@ -426,7 +322,7 @@ Contenido igual al de los anteriores, con:
 ExecStart=/usr/local/bin/robomimic_tracking_startup.sh
 ```
 
-### 2. Script de inicio
+### 2. Script de inicio de tracking
 ```bash
 sudo nano /usr/local/bin/robomimic_tracking_startup.sh
 ```
@@ -445,9 +341,10 @@ NC="\033[0m" # Sin color
 echo -e "${GREEN}[INFO] Cargando configuraciones de ROS...${NC}"
 source /opt/ros/noetic/setup.bash
 source /home/dummytool/ws_acroba/devel/setup.bash
-# export ROS_MASTER_URI=http://192.168.51.X:11311
-# export ROS_IP=192.168.51.X
-# export ROS_HOSTNAME=192.168.51.X
+# (cambiar la variable "X" por la IP)
+export ROS_MASTER_URI=http://192.168.51.X:11311
+export ROS_IP=192.168.51.X
+export ROS_HOSTNAME=192.168.51.X
 
 echo -e "${YELLOW}[INFO] Esperando a que roscore esté listo en ${ROS_MASTER_URI}...${NC}"
 while true; do
@@ -462,7 +359,9 @@ while true; do
 done
 
 echo -e "${BLUE}[INFO] Lanzando robomimic tracking...${NC}"
-# rosrun skills pr_aitiip_dummy_tool_tracking.py __name:=aitiip_dummytool_tracking_X
+# (cambiar la variable "X" por la IP)
+rosrun skills pr_aitiip_dummy_tool_tracking.py __name:=aitiip_dummytool_tracking_X
+
 ```
 
 Hazlo ejecutable:
@@ -470,12 +369,17 @@ Hazlo ejecutable:
 sudo chmod +x /usr/local/bin/robomimic_tracking_startup.sh
 ```
 
-### 3. Activar servicio
+### 3. Activar servicio de tracking
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable robomimic_tracking.service
 sudo systemctl start robomimic_tracking.service
 ```
+
+### 4. Carpeta scripts
+
+**pr_action_pin.py** contiene el código que habilita el PIN que se utilizará para dar las instrucciones de grabar/detener el tracking
+**pr_action_robot_feria_barcelona.py** contiene el código de los PINES habilitados que publican el ID para ejecutar trayectorias [1,2,3,4]
 
 ---
 

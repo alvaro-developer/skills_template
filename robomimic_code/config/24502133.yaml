@@ -1,0 +1,34 @@
+image_width: 4980
+image_height: 3340
+camera_name: 133
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [2606.7148 ,    0.     , 2462.34646,
+            0.     , 2591.21338, 1725.45234,
+            0.     ,    0.     ,    1.     ]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.129476, 0.055099, 0.002831, -0.000122, 0.000000]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1., 0., 0.,
+         0., 1., 0.,
+         0., 0., 1.]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [2432.27955,    0.     , 2463.18581,    0.     ,
+            0.     , 2465.81799, 1740.94243,    0.     ,
+            0.     ,    0.     ,    1.     ,    0.     ]
+camera_frame: camera_133
+device_user_id: "133"
+camera_info_url: "file:///home/dummytool/ws_acroba/src/pylon-ros-camera/pylon_camera/config/24502133.yaml"
+image_encoding: "mono8"
+frame_rate: 3
+trigger_timeout: 5000
+grab_timeout: 500
+grab_strategy: 1

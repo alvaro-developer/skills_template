@@ -1,0 +1,5 @@
+<launch>
+	<node pkg="tf2_ros" type="static_transform_publisher" name="camera_131_frame_broadcaster" args="-0.00482969 0.512945 0.161285 -0.0105262 -0.794334 0.607386 0.00236902 /world_link /camera_131" />
+	<node pkg="tf2_ros" type="static_transform_publisher" name="camera_132_frame_broadcaster" args="-0.663795 0.00145331 0.171774 -0.54119 0.536637 -0.455685 0.459874 /world_link /camera_132" />
+	<node pkg="tf2_ros" type="static_transform_publisher" name="camera_133_frame_broadcaster" args="0.00227465 -0.508159 0.164648 -0.794301 -0.00114564 0.000349174 0.607524 /world_link /camera_133" />
+</launch>

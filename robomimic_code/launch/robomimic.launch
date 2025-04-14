@@ -1,9 +1,14 @@
 <launch>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_static_table_feria_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /world_link /static_table_feria_bcn_base_link " />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_static_table_feriaa_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /world_link /struct_object_feria_bcn_a " />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_static_table_feriab_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /world_link /struct_object_feria_bcn_b " />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_static_table_feriac_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /world_link /struct_object_feria_bcn_c " />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_static_table_feriad_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /world_link /struct_object_feria_bcn_d " />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_static_table_feriae_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /world_link /struct_object_feria_bcn_e " />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="OBJ_object_table_static_feria_frame_broadcaster" args="0 0 0 0.707 0.707 0 0 /static_table_feria_bcn_base_link /struct_object_feria_bcn " />
 
-
-    <arg name="robot_ip" default="192.168.51.162" />  <!-- GP180 Gripper Airbus -->
+    <arg name="robot_ip" default="192.168.51.162" />
     <arg name="moveit_mode" default="" />
-
 
     <include
         file="$(find motoman_gp7_moveit_config)/launch/moveit_planning_execution.launch">
@@ -23,9 +28,8 @@
     </group>
 
     <group if="$(eval moveit_mode=='')">
-        <include file="$(find robomimic_code)/launch/frames_robomimic.launch" />
-        <include file="$(find robomimic_code)/launch/moveit_robomimic.launch" />
+        <include file="$(find robomimic_code)/launch/frames_robomimic_table_cameras.launch" />
+        <include file="$(find robomimic_code)/launch/frames_robomimic_table.launch" />
     </group>
-
 
 </launch>
