@@ -396,8 +396,7 @@ sudo apt install chrony
 
 #### En Jetson:
 ```bash
-server 192.168.51.201 iburst
-server 192.168.51.203 iburst
+server 192.168.51.229 iburst
 allow 192.168.51.0/24
 local stratum 10
 ```
@@ -418,45 +417,6 @@ chronyc sources -v
 ```
 
 Debe mostrar una línea con `^*` para indicar fuente activa.
-
----
-
-## ⌛ Evitar pérdida de hora en Jetson
-
-1. Instalar fake-hwclock:
-```bash
-sudo apt install fake-hwclock
-```
-
-2. Habilitar guardado en apagado:
-```bash
-sudo systemctl enable fake-hwclock
-```
-
-3. Crear servicio de apagado:
-```bash
-sudo nano /etc/systemd/system/fake-hwclock-save.service
-```
-
-Contenido:
-```ini
-[Unit]
-Description=Save fake hardware clock on shutdown
-DefaultDependencies=no
-Before=shutdown.target
-
-[Service]
-Type=oneshot
-ExecStart=/sbin/fake-hwclock save
-
-[Install]
-WantedBy=shutdown.target
-```
-
-Activar:
-```bash
-sudo systemctl enable fake-hwclock-save
-```
 
 ---
 
