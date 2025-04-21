@@ -1,0 +1,5 @@
+<library path="lib/libagv_hi_lib">
+  <class name="agv_hi/VelController" 
+         type="controller_ns::VelController"           
+         base_class_type="controller_interface::ControllerBase" />
+</library>

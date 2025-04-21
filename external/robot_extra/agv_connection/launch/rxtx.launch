@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<launch>
+        <arg name="realagvns" default="/agv/agv" />
+        <group ns="$(arg realagvns)">  
+                <node name="pr_udp_rx" pkg="agv_connection" type="pr_udp_rx" output="screen"/>
+                <node name="pr_udp_tx" pkg="agv_connection" type="pr_udp_tx" output="screen"/>
+                <node name="pr_udp_close" pkg="agv_connection" type="pr_udp_close" output="screen"/>
+                <node name="test_UDP_AGV" pkg="agv_connection" type="test_UDP_AGV.py" output="screen"/>
+        </group>
+</launch>

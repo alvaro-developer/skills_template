@@ -1,0 +1,53 @@
+agv:
+# Controlador
+  joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 50
+
+# controladores
+  xaxis_joint:
+    type: velocity_controllers/JointPositionController
+    joint: xaxis
+    pid:
+      {
+        p: 0.4,
+        i: 0.001,
+        d: 0.00,
+        i_clamp: 0.0,
+        i_clamp_max: 1,
+        i_clamp_min: -1,
+        antiwindup: true,
+      }
+
+  yaxis_joint:
+    type: velocity_controllers/JointPositionController
+    joint: yaxis
+    pid:
+      {
+        p: 0.4,
+        i: 0.001,
+        d: 0.00,
+        i_clamp: 0.0,
+        i_clamp_max: 1,
+        i_clamp_min: -1,
+        antiwindup: true,
+      }
+
+  rotaxis_joint:
+    type: velocity_controllers/JointPositionController
+    joint: rotaxis
+    pid:
+      {
+        p: 0.6,
+        i: 0.001,
+        d: 0.0,
+        i_clamp: 0.0,
+        i_clamp_max: 1,
+        i_clamp_min: -1,
+        antiwindup: true,
+      }
+
+  zeros:
+    xaxis_joint: 0
+    yaxis_joint: 0
+    rotaxis_joint: 0

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<launch>
+  
+  <node name="prueba_enviador" pkg="agv_connection" type="prueba_enviador" output="screen"/>
+  <node name="prueba_receptor" pkg="agv_connection" type="prueba_receptor" output="screen"/>
+
+</launch>

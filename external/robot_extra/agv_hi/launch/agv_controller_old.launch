@@ -1,0 +1,36 @@
+<launch>
+
+    <group ns="agv">
+        <param name="robot_description" command="$(find xacro)/xacro --inorder '$(find agv_hi)/urdf/agv.xacro'" />
+        <!-- <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+    </group>
+    <rosparam file="$(find agv_hi)/config/agv.yaml" command="load" />
+
+    <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher" ns="agv">
+        <param name="rate" value="50"/>
+        <rosparam param="source_list">["joint_state_raw"]</rosparam>
+    </node>
+
+    <node name="controller_manager_agv" pkg="controller_manager" type="spawner" respawn="false" output="screen" ns="agv"
+    args="xaxis_joint
+        yaxis_joint
+        rotaxis_joint
+        joint_state_controller"/>
+
+    <!--
+        The node_start_delay argument and launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' "
+        Delays the nodes 1 second because sometimes the controller manager doesn't up before the controllers
+        and this cause the they wait for the controller to get up but they never found it again even if
+        the controller manager ups after.
+    -->
+    <arg name="node_start_delay" default="1.0" /> 
+    <group ns="agv">
+        <node name="agv_controller" pkg="agv_hi" type="agv_controller" output="screen" launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' ">
+                <rosparam name="real" default="true"/>
+        </node>
+        <node name="agv_controller_input" pkg="agv_hi" type="agv_controller_input" output="screen" launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' "/>
+        <node name="agv_rviz_controller" pkg="agv_hi" type="agv_rviz_controller" output="screen" launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' " />
+        <node name="agv_rviz_input" pkg="agv_hi" type="agv_rviz_input" output="screen" launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' "/>
+    </group>
+    
+</launch>

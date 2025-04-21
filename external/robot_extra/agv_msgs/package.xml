@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package>
+  <name>agv_msgs</name>
+  <version>0.1.0</version>
+  <description>agv_msgs</description>
+
+  <maintainer email="alf@alf.com">Alf</maintainer>
+
+  <license>Apache 2.0</license>
+
+  <build_depend>tf</build_depend>
+  <run_depend>tf</run_depend>
+  <build_depend>tf2</build_depend>
+  <run_depend>tf2</run_depend>
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>message_generation</build_depend>
+  <build_depend>actionlib_msgs</build_depend>
+  <run_depend>std_msgs</run_depend>
+  <run_depend>geometry_msgs</run_depend>
+  <run_depend>actionlib_msgs</run_depend>
+  <build_depend>message_runtime</build_depend>
+  <run_depend>message_runtime</run_depend>
+
+</package>

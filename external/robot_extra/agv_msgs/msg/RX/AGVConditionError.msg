@@ -1,0 +1,9 @@
+#errores de los bypass
+bool ErrorConditionExist
+bool BypassConditionExist
+bool ErrorConditionTranslation
+bool ErrorConditionElevation
+bool ErrorConditionHeight
+bool BypassErrorConditionTraslation
+bool BypassErrorConditionElevation
+bool BypassErrorConditionHeight

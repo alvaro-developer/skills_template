@@ -1,0 +1,53 @@
+fake_agv:
+# Controlador
+  fake_joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 50
+
+# controladores
+  fake_xaxis_joint:
+    type: velocity_controllers/JointPositionController
+    joint: fake_xaxis
+    pid:
+      {
+        p: 3,
+        i: 0.01,
+        d: 0.00,
+        i_clamp: 0.0,
+        i_clamp_max: 1,
+        i_clamp_min: -1,
+        antiwindup: true,
+      }
+
+  fake_yaxis_joint:
+    type: velocity_controllers/JointPositionController
+    joint: fake_yaxis
+    pid:
+      {
+        p: 3,
+        i: 0.01,
+        d: 0.00,
+        i_clamp: 0.0,
+        i_clamp_max: 1,
+        i_clamp_min: -1,
+        antiwindup: true,
+      }
+
+  fake_rotaxis_joint:
+    type: velocity_controllers/JointPositionController
+    joint: fake_rotaxis
+    pid:
+      {
+        p: 0.2,
+        i: 0.00001,
+        d: 0.0,
+        i_clamp: 0.0,
+        i_clamp_max: 1,
+        i_clamp_min: -1,
+        antiwindup: true,
+      }
+
+  zeros:
+    fake_xaxis_joint: 0
+    fake_yaxis_joint: 0
+    fake_rotaxis_joint: 0

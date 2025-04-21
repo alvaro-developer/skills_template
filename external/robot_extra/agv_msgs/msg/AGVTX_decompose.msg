@@ -1,0 +1,11 @@
+#agvtx decompose for legibility
+
+AGVBattery battery
+AGVCamera camera
+AGVConditionError conditionError
+AGVControllerError controllerError
+AGVInfo info
+AGVLaser laser
+AGVMotorErrors MotorError
+AGVOutputError OutputError
+AGVSecurity security

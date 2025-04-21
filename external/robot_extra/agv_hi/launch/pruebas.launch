@@ -1,0 +1,9 @@
+<launch>
+	<arg name="argumento1" default="fuga" />
+	<arg name="argumento2" default="fuga" />
+
+	<node name="borrar" pkg="agv_hi" type="borrar" output="screen">
+		<param name="argumento1" value="$(arg argumento1)"/>
+		<param name="argumento2" value="$(arg argumento2)"/>
+	</node>
+</launch>

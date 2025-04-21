@@ -1,0 +1,5 @@
+string button_name
+string command
+bool enable
+---
+---

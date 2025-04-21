@@ -1,0 +1,4 @@
+#src message for write into the agv UDP
+
+AGVRX agvrxmsg
+---

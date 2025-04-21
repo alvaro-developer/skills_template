@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<robot name="AGV" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find agv_hi)/urdf/agv_macro.xacro" />
+  
+  <xacro:if value="$(arg prefix)">
+    <xacro:AGV prefix="fake_" transparency="0.5"/>
+  </xacro:if>
+
+  <xacro:unless value="$(arg prefix)">
+    <xacro:AGV prefix="" transparency="1.0"/>
+  </xacro:unless>
+  
+</robot>

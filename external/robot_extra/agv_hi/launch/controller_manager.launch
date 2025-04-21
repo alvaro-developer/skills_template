@@ -1,0 +1,10 @@
+<launch>
+        <!--Pose input node and joints controller-->
+        <group ns="agv">
+                <node name="agv_controller" pkg="agv_hi" type="agv_controller" output="screen">
+                        <param name="real" default="true"/>
+                </node>
+                <node name="agv_controller_input" pkg="agv_hi" type="agv_controller_input" output="screen"/>
+                <node name="agv_rviz_controller" pkg="agv_hi" type="agv_rviz_controller" output="screen"/>
+        </group>
+</launch>

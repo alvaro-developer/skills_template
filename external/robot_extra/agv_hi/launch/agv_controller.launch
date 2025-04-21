@@ -1,0 +1,48 @@
+<launch>
+    <arg name="sim" default="true" />
+    <arg name="isfake" value="" unless="$(arg sim)"/>
+    <arg name="isfake" value="fake_" if="$(arg sim)"/>
+    <arg name="realagvns" default="/agv/agv" />
+
+    <group ns="$(arg isfake)agv">
+        <param name="robot_description" command="$(find xacro)/xacro --inorder '$(find agv_hi)/urdf/agv.xacro' prefix:='$(arg sim)'" />
+        <!-- <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" /> -->
+    </group>
+
+    <rosparam file="$(find agv_hi)/config/$(arg isfake)agv.yaml" command="load" />
+
+    <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher" ns="agv" unless="$(arg sim)">
+        <param name="rate" value="50"/>
+        <rosparam param="source_list">["joint_state_raw"]</rosparam>
+    </node>
+
+    <node name="$(arg isfake)controller_manager_agv" pkg="controller_manager" type="spawner" respawn="false" output="screen" ns="$(arg isfake)agv"
+    args="$(arg isfake)xaxis_joint
+        $(arg isfake)yaxis_joint
+        $(arg isfake)rotaxis_joint
+        $(arg isfake)joint_state_controller"/>
+
+    <!--
+        The node_start_delay argument and launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' "
+        Delays the nodes 1 second because sometimes the controller manager doesn't up before the controllers
+        and this cause the they wait for the controller to get up but they never found it again even if
+        the controller manager ups after.
+    -->
+    <arg name="node_start_delay" default="1.0" /> 
+    <group ns="$(arg isfake)agv">
+        <node name="$(arg isfake)agv_controller" pkg="agv_hi" type="agv_controller" output="screen" launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' ">
+            <!-- <arg name="fake_controller" default="$(arg sim)" /> -->
+            <param name="fake_controller" value="$(arg sim)" />
+            <!-- <remap from="agv_pose" to="agv_rviz_trail_pose"/> -->
+            <!--agv_rviz_trail_pose es un topic que hay que crear -->
+        </node>
+        <node name="agv_controller_input" pkg="agv_hi" type="agv_controller_input" output="screen" launch-prefix="bash -c 'sleep $(arg node_start_delay); $0 $@' ">
+            <param name="fake_controller" value="$(arg sim)" />
+            <remap from="rx/Info" to="$(arg realagvns)/rx/Info"/>
+            <remap from="cancel_trajectory" to="/agv/cancel_trajectory"/>
+        </node>
+        
+
+    </group>
+    
+</launch>

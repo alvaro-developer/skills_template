@@ -1,0 +1,51 @@
+<launch>
+    <!-- <node pkg="tf2_ros" type="static_transform_publisher" name="camera_color_optical_frame_broadcaster" args="0.0279823 0.056718 -0.122275   0.00589058 -0.0112691 0.999887 -0.00798409 tool_commandia camera_color_optical_frame" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_color_frame_broadcaster" args="0 0 0  0.5 -0.5 0.5 0.5 camera_color_optical_frame camera_color_frame" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_link_broadcaster" args="0 -0.015 0  0 0 0 1 camera_color_frame camera_link" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_depth_frame_broadcaster" args="0 0 0  0 0 0 1 camera_link camera_depth_frame" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_depth_optical_frame_broadcaster" args="0 0 0  0.5 -0.5 0.5 -0.5 camera_depth_frame camera_depth_optical_frame" /> -->
+
+
+    <!-- AITIIP -->
+    <node pkg="tf2_ros" type="static_transform_publisher" name="camera_129_frame_broadcaster" args="-2.9325646171134276 -2.9684544025825437 3.175164058685199 -0.8290363031387302 0.34055484001886277 -0.16836603980425136 0.410334114665631 /world_link /camera_129" />
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="camera_135_frame_broadcaster" args="2.9108163917065224 -2.859680832002002 3.1952022555391038 -0.8416495150596854 -0.3585497479309952 0.14763024834655872 0.3758636479250813 /world_link /camera_135" />
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="camera_139_frame_broadcaster" args="-2.8402662292332157 2.4982845606864106 3.0663033642799804 0.3514952847920481 -0.8295231697397699 0.4086126987156632 -0.1462123048246784 /world_link /camera_139" />
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="bifrustrum_camera_129_frame_broadcaster" args="0 0 0.165 0 0 0 1 /bifrustrum_00_cam129 /bifrustrum_TIP_cam129" />
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="bifrustrum_camera_135_frame_broadcaster" args="0 0 0.165 0 0 0 1 /bifrustrum_00_cam135 /bifrustrum_TIP_cam135" />
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="bifrustrum_camera_139_frame_broadcaster" args="0 0 0.165 0 0 0 1 /bifrustrum_00_cam139 /bifrustrum_TIP_cam139" />
+
+    <group ns="enviroment">
+        <node pkg="tf2_ros" type="static_transform_publisher" name="structure_static_frame_broadcaster" args="2.99 12.25 4.98 0.5 0.5 0.5 -0.5 /world_link /structure " />
+
+        <node pkg="tf2_ros" type="static_transform_publisher" name="ground_static_frame_broadcaster" args="2.99 12.25 4.98 0.5 0.5 0.5 -0.5 /world_link /ground " />
+    </group>
+
+    <group ns="gp180">
+        <node pkg="tf2_ros" type="static_transform_publisher" name="gp180_frame_broadcaster" args="2.525 -0.2 0 0 0 1 0 /world_link /gp180_base_link" />
+    </group>
+
+    <group ns="gp50_welder">
+        <node pkg="tf2_ros" type="static_transform_publisher" name="gp50_welder_frame_broadcaster" args="3 6.0929999351501465 0 0 0 1 0 /world_link /gp50_welder_base_link" />
+    </group>
+
+    <group ns="gp50_welder">
+        <node pkg="tf2_ros" type="static_transform_publisher" name="table_frame_broadcaster" args="0.5910000205039978 6.0929999351501465 0 0 0 0.7040767256359105 0.7101239077920238 /world_link /table" />
+    </group>
+
+    <group ns="gp50">
+        <node pkg="tf2_ros" type="static_transform_publisher" name="gp50_frame_broadcaster" args="2.525 17.450 0 0 0 1 0 /world_link /gp50_base_link" />
+    </group>
+
+    <group ns="agv">
+        <node pkg="tf2_ros" type="static_transform_publisher" name="agv_frame_broadcaster" args="-2.525 -0.2 0 0 0 1 0 /world_link /AGV" />
+    </group>
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="prueba_frame_broadcaster" args="0 0 0 0 0 1 0 /world_link /map" />
+
+
+</launch>
