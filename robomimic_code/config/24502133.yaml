@@ -26,7 +26,7 @@ projection_matrix:
             0.     ,    0.     ,    1.     ,    0.     ]
 camera_frame: camera_133
 device_user_id: "133"
-camera_info_url: "file:///home/dummytool/ws_acroba/src/pylon-ros-camera/pylon_camera/config/24502133.yaml"
+camera_info_url: "file:///home/dummytool/ws_acroba/src/robomimic/robomimic_code/config/24502133.yaml"
 image_encoding: "mono8"
 frame_rate: 3
 trigger_timeout: 5000
