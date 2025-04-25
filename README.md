@@ -79,6 +79,11 @@ pip3 install scipy==1.10.1 numpy==1.23.1 pyquaternion pyyaml rospkg rdp==0.8 onn
 pip3 install open3d==0.16.0 openpyxl matplotlib==3.2.2
 pip3 install pypylon
 
+echo "\033[38;5;2m Librerías Jetson GPIO \033[0m"
+sudo apt install python3-jetson-gpio
+sudo groupadd -f gpio
+sudo usermod -aG gpio $USER
+sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
 5. Compila el proyecto:
