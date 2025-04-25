@@ -62,11 +62,9 @@ sudo apt install -yq pip tar curl
 sudo pip install -U rosdep
 
 echo "\033[38;5;2m Instalación librerias ros-noetic \033[0m"
-sudo apt update & upgrade
 sudo apt install ros-noetic-cv-bridge
 sudo apt install ros-noetic-image-geometry
 sudo apt install ros-noetic-moveit-ros-perception
-sudo apt install ros-noetic-dnb-msgs
 
 echo "\033[38;5;2m Instalación pypylon \033[0m"
 cd ~/ws_acroba/src/robomimic/external/pypylon/ && \
@@ -75,28 +73,12 @@ sudo mv /opt/pylon_aarch64 /opt/pylon && \
 sudo chmod 755 /opt/pylon
 
 echo "\033[38;5;2m Librerías python \033[0m"
-sudo pip install pip --upgrade
-pip3 install opencv-contrib-python==4.8.1.78 opencv-python==4.8.1.78 
-pip3 install scipy==1.10.1 numpy==1.23.1 pyquaternion pyyaml rospkg rdp==0.8 onnx 
+pip3 install pip --upgrade
+pip3 install opencv-contrib-python==4.8.1.78 opencv-python==4.8.1.78
+pip3 install scipy==1.10.1 numpy==1.23.1 pyquaternion pyyaml rospkg rdp==0.8 onnx
 pip3 install open3d==0.16.0 openpyxl matplotlib==3.2.2
 pip3 install pypylon
 
-# echo "\033[38;5;2m Instalando dependencias \033[0m"
-# source /opt/ros/noetic/setup.bash
-# cd ~/ws_acroba/
-# sudo rosdep init
-# rosdep update --as-root apt:false
-# sudo apt-get install -yq python3-rosinstall python3-rosinstall-generator python3-wstool build-essential python3-vcstool
-# sudo apt-get install -yq python3-catkin-tools python3-osrf-pycommon python3-virtualenv
-# sudo apt-get install -yq python3-pcl pcl-tools
-# sudo apt-get install -yq python3-rosdep
-# sudo apt-get install -yq python-is-python3
-# sudo apt-get install -yq opencv-licenses
-# sudo /bin/bash -c "echo 'export HOME=/home/dummytool' >> /root/.bashrc && source /root/.bashrc"
-# export PATH=$PATH:/home/dummytool/.local/bin
-# sudo /bin/bash -c "echo 'source /opt/ros/noetic/setup.bash' >> /root/.bashrc"
-# sudo sh -c 'echo "yaml https://raw.githubusercontent.com/basler/pylon-ros-camera/master/pylon_camera/rosdep/pylon_sdk.yaml" > /etc/ros/rosdep/sources.list.d/30-pylon_camera.list'
-# sudo apt-get install -yq libgl1-mesa-dri libgl1-mesa-glx libxcb-xinerama0 libxcb-xinput0
 ```
 
 5. Compila el proyecto:
